@@ -305,12 +305,12 @@
   ok best=jetson scores={'m5_a': 0.52, 'pi_a': 0.32, 'jetson': 0.78} latency=3014ms
 [145/2930] 000145__51ffa35f27.jpg
 Traceback (most recent call last):
-  File "/Users/kyungran/Desktop/Project/paper/edge_vlm/m5_vlm/offline/code/pipeline/00_gpt_judge.py", line 698, in <module>
+  File "~/Desktop/Project/paper/edge_vlm/m5_vlm/offline/code/pipeline/00_gpt_judge.py", line 698, in <module>
     raise SystemExit(main())
                      ~~~~^^
-  File "/Users/kyungran/Desktop/Project/paper/edge_vlm/m5_vlm/offline/code/pipeline/00_gpt_judge.py", line 634, in main
+  File "~/Desktop/Project/paper/edge_vlm/m5_vlm/offline/code/pipeline/00_gpt_judge.py", line 634, in main
     image_b64 = encode_image(image_path)
-  File "/Users/kyungran/Desktop/Project/paper/edge_vlm/m5_vlm/offline/code/pipeline/00_gpt_judge.py", line 236, in encode_image
+  File "~/Desktop/Project/paper/edge_vlm/m5_vlm/offline/code/pipeline/00_gpt_judge.py", line 236, in encode_image
     return base64.b64encode(path.read_bytes()).decode("ascii")
                             ~~~~~~~~~~~~~~~^^
   File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_abc.py", line 625, in read_bytes
@@ -322,7 +322,7 @@ Traceback (most recent call last):
 FileNotFoundError: [Errno 2] No such file or directory: '/Volumes/CORSAIR/EIDSeg_eval/images_sampled/earthquake/000145__51ffa35f27.jpg'
 [CONFIG]
   collection : review_eidseg/collection_eidseg_full.jsonl
-  image_root : /Users/kyungran/EIDSeg_eval/images_sampled
+  image_root : ~/EIDSeg_eval/images_sampled
   output     : review_eidseg/labels/00_judge.jsonl
   model      : gpt-4o
   detail     : high

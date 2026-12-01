@@ -1,6 +1,6 @@
 [CONFIG]
   collection : review_eidseg/labels/parts/collection_part0.jsonl
-  image_root : /Users/kyungran/EIDSeg_eval/images_sampled
+  image_root : ~/EIDSeg_eval/images_sampled
   output     : review_eidseg/labels/parts/judge_part0.jsonl
   model      : gpt-4o
   detail     : high
@@ -718,7 +718,7 @@
 [351/415] 002547__59b7626754.jpg
 [CONFIG]
   collection : review_eidseg/labels/parts/collection_part0.jsonl
-  image_root : /Users/kyungran/EIDSeg_eval/images_sampled
+  image_root : ~/EIDSeg_eval/images_sampled
   output     : review_eidseg/labels/parts/judge_part0.jsonl
   model      : gpt-4o
   detail     : high

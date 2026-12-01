@@ -9,14 +9,14 @@ rep 1: 60 images {'m5_a': 30, 'pi_a': 16, 'jetson': 14}, methods ['ours', 'direc
   ABORT direct_pi k=1: nothing finished for 20 min (3/60)
   direct_pi k=2: {'pi': 60}
 Traceback (most recent call last):
-  File "/Users/kyungran/Desktop/Project/paper/edge_vlm/m5_vlm/review_r2_8/code/load_test.py", line 225, in <module>
+  File "~/Desktop/Project/paper/edge_vlm/m5_vlm/review_r2_8/code/load_test.py", line 225, in <module>
     main()
-  File "/Users/kyungran/Desktop/Project/paper/edge_vlm/m5_vlm/review_r2_8/code/load_test.py", line 221, in main
+  File "~/Desktop/Project/paper/edge_vlm/m5_vlm/review_r2_8/code/load_test.py", line 221, in main
     run_condition(m, a.rep, k, reqs)
-  File "/Users/kyungran/Desktop/Project/paper/edge_vlm/m5_vlm/review_r2_8/code/load_test.py", line 171, in run_condition
+  File "~/Desktop/Project/paper/edge_vlm/m5_vlm/review_r2_8/code/load_test.py", line 171, in run_condition
     base = pi_a_finals()
            ^^^^^^^^^^^^^
-  File "/Users/kyungran/Desktop/Project/paper/edge_vlm/m5_vlm/review_r2_8/code/load_test.py", line 73, in pi_a_finals
+  File "~/Desktop/Project/paper/edge_vlm/m5_vlm/review_r2_8/code/load_test.py", line 73, in pi_a_finals
     raise RuntimeError("Pi_A /online_status not answering")
 RuntimeError: Pi_A /online_status not answering
 rep 1: 60 images {'m5_a': 30, 'pi_a': 16, 'jetson': 14}, methods ['direct_pi', 'direct_jetson'], k [1, 2, 4]

@@ -1,6 +1,6 @@
 [CONFIG]
   collection : review_eidseg/runtime/results/final_20261103/judge_parts/input_part1.jsonl
-  image_root : /Users/kyungran/EIDSeg_eval/images_sampled
+  image_root : ~/EIDSeg_eval/images_sampled
   output     : review_eidseg/runtime/results/final_20261103/judge_parts/judge_part1.jsonl
   model      : gpt-4o
   detail     : high
