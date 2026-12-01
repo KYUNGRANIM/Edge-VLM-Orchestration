@@ -4,9 +4,34 @@ Every prompt used by the system, copied verbatim from the code by a script (the 
 prompt). The same prompt texts were used for profiling, the held-out all-tier collection, and the
 live run: the prompt constants are identical in `profiling/`, `heldout/`, `deployment/`, and
 `revision/first_submission/`. During profiling the M5 agents alternated, image by image, which of their two prompts
-they tried first; in the live run they always tried the main prompt first.
+they tried first; in the live run they always tried the main prompt first
+([details below](#which-m5-prompt-was-tried-first)).
 
 Text in braces, such as `{prev_raw}`, is filled in at run time.
+
+## Which M5 prompt was tried first
+
+- **Rule.** The collection firmware (`profiling/code/firmware/tier1.cpp`, `flip_prompt_order = ((idx & 1) == 1)`)
+  tried the backup prompt first when the image's 0-based index `idx` was odd and the main prompt first when it was
+  even. The other prompt was tried only when the first answer failed the firmware's text checks. The same rule was
+  used for the held-out all-tier collection (May 2026) and the EIDSeg collection.
+- **Index.** `idx` is the image's position in the sorted file list that the firmware processed: within each category
+  folder for profiling, over all 600 images for the held-out collection, and the file number minus one for EIDSeg.
+  Nine profiling images were re-collected in a later pass whose index is unknown; they are left out of the
+  comparison below.
+- **Live run.** The live-run firmware (`deployment/m5_firmware/tier1.cpp`) sets `flip_prompt_order = false`, so the
+  main prompt was always tried first.
+- **Why.** No record explains why the collection firmware alternated; it was not part of the experimental design.
+- **Effect.** In the profiling set, answers collected with the backup prompt first have lower M5_A severity and
+  higher mean M5 confidence (standardized mean differences -0.29 and +0.25). Both routers, retrained with the
+  deployed recipe on only the 2,763 profiling images collected with the main prompt first, choose the same
+  termination tier as the deployed routers for 541 of the 600 live-run inputs, with 66.3% Q-Sat and 341.5 J mean
+  estimated active energy (deployed routers: 66.2%, 376.2 J). Routers retrained on 20 random subsets of the same
+  size give 504-568 images, 64.8-67.5% Q-Sat and 338.1-377.9 J, so the main-prompt-first results fall within the
+  variation caused by the smaller training set.
+- **Scripts.** `analysis/output_checks/prompt_order_provenance.py` reconstructs the order and checks it against the
+  device timestamps and the answers' wording; `analysis/output_checks/prompt_order_router.py` runs the comparison
+  above. Its output is stored in `analysis/results/prompt_order_router_output.txt`.
 
 ## Tier 1: M5Stack CoreS3 + Module LLM (InternVL2.5-1B)
 

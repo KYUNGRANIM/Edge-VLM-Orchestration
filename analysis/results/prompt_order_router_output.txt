@@ -1,0 +1,38 @@
+Q3. STAGE-1 FEATURES (M5_A category/severity, conf over A/B/C, agreement = majority-vote fraction)
+   profiling primary-first      n=2763 | sev mean 1.08 (0/1/2 % 37/19/45) | conf mean 2.36 min 1.43 (A/B/C 2.58/2.39/2.10) | cat agree 0.760 sev agree 0.713 | M5_A category % earth 24 fire 16 flood 22 hurri 4 lands 10 other 24
+   profiling backup-first       n=2754 | sev mean 0.82 (0/1/2 % 49/19/32) | conf mean 2.62 min 1.70 (A/B/C 2.42/2.58/2.86) | cat agree 0.784 sev agree 0.670 | M5_A category % earth 21 fire 17 flood 21 hurri 7 lands 12 other 21
+   final run, all 600           n= 600 | sev mean 1.15 (0/1/2 % 33/19/48) | conf mean 2.41 min 1.48 (A/B/C 2.54/2.47/2.23) | cat agree 0.771 sev agree 0.734 | M5_A category % earth 25 fire 18 flood 23 hurri 4 lands 8 other 21
+   May all-tier, even index     n= 300 | sev mean 1.21 (0/1/2 % 31/17/52) | conf mean 2.43 min 1.45 (A/B/C 2.50/2.49/2.30) | cat agree 0.770 sev agree 0.742 | M5_A category % earth 25 fire 19 flood 22 hurri 4 lands 9 other 21
+   final run, same even images  n= 300 | sev mean 1.21 (0/1/2 % 30/19/51) | conf mean 2.43 min 1.45 (A/B/C 2.59/2.51/2.20) | cat agree 0.770 sev agree 0.739 | M5_A category % earth 23 fire 18 flood 24 hurri 5 lands 8 other 22
+   May all-tier, odd index      n= 298 | sev mean 0.89 (0/1/2 % 49/13/38) | conf mean 2.63 min 1.71 (A/B/C 2.52/2.51/2.87) | cat agree 0.777 sev agree 0.674 | M5_A category % earth 23 fire 19 flood 20 hurri 4 lands 11 other 23
+   final run, same odd images   n= 298 | sev mean 1.11 (0/1/2 % 35/19/46) | conf mean 2.39 min 1.51 (A/B/C 2.50/2.43/2.26) | cat agree 0.772 sev agree 0.732 | M5_A category % earth 28 fire 19 flood 22 hurri 4 lands 7 other 20
+   effect sizes (first minus second):
+   profiling backup-first vs primary-first
+      SMD m5a_sev -0.29, SMD m5_conf_mean +0.25, SMD m5_conf_min +0.30, SMD m5_sev_range +0.05, SMD m5_cat_agree +0.11, SMD m5_sev_agree -0.21, TVD m5a_cat 0.069, TVD m5a_sev 0.130, TVD m5_cat_agree 0.059, TVD m5_sev_agree 0.078
+      random-split 95th percentile: |SMD| m5a_sev 0.06, |SMD| m5_conf_mean 0.05, |SMD| m5_conf_min 0.05, |SMD| m5_sev_range 0.06, |SMD| m5_cat_agree 0.05, |SMD| m5_sev_agree 0.05, TVD m5a_cat 0.035, TVD m5a_sev 0.029, TVD m5_cat_agree 0.028, TVD m5_sev_agree 0.026
+   final run vs profiling primary-first
+      SMD m5a_sev +0.08, SMD m5_conf_mean +0.06, SMD m5_conf_min +0.06, SMD m5_sev_range -0.13, SMD m5_cat_agree +0.05, SMD m5_sev_agree +0.11, TVD m5a_cat 0.052, TVD m5a_sev 0.037, TVD m5_cat_agree 0.021, TVD m5_sev_agree 0.054
+   final run vs profiling backup-first
+      SMD m5a_sev +0.38, SMD m5_conf_mean -0.20, SMD m5_conf_min -0.23, SMD m5_sev_range -0.19, SMD m5_cat_agree -0.06, SMD m5_sev_agree +0.32, TVD m5a_cat 0.068, TVD m5a_sev 0.167, TVD m5_cat_agree 0.037, TVD m5_sev_agree 0.132
+   same images, prompt differs: May odd (backup first) vs final run odd (primary first)
+      SMD m5a_sev -0.24, SMD m5_conf_mean +0.23, SMD m5_conf_min +0.20, SMD m5_sev_range +0.23, SMD m5_cat_agree +0.03, SMD m5_sev_agree -0.29, TVD m5a_cat 0.067, TVD m5a_sev 0.134, TVD m5_cat_agree 0.013, TVD m5_sev_agree 0.138
+   same images, same prompt order: May even vs final run even (run-to-run only)
+      SMD m5a_sev +0.00, SMD m5_conf_mean -0.00, SMD m5_conf_min +0.00, SMD m5_sev_range -0.02, SMD m5_cat_agree +0.00, SMD m5_sev_agree +0.02, TVD m5a_cat 0.040, TVD m5a_sev 0.020, TVD m5_cat_agree 0.013, TVD m5_sev_agree 0.007
+   M5_A answer Q-Sat (Q >= 0.65), same images: even: May 51.0%, final run 55.0% | odd: May 44.6%, final run 50.0%
+
+Q4. ROUTERS RETRAINED ON PROMPT-ORDER SUBSETS, REPLAYED ON THE 600 FINAL-RUN FEATURE VECTORS
+   deployed joblib files reproduce the run's routes on 600/600; recipe retrained on all 5526 images reproduces them on 600/600
+   training groups: (a) primary-first 2763, (b) backup-first 2754, pool 5517 (reference labels: (a) {'jetson': 677, 'pi_a': 825, 'm5_a': 1261}, (b) {'m5_a': 1119, 'pi_a': 930, 'jetson': 705})
+   router (training set)              same route  same S1  Q-Sat  lat s   KiB      J   M5/Pi/Jet
+   deployed (run)                      600/600  600/600   66.2   39.5   291  376.2   303/157/140
+   (a) primary-first                   541/600  564/600   66.3   36.4   258  341.5   335/125/140
+   (b) backup-first                    506/600  525/600   65.7   34.5   237  318.4   352/143/105
+   (c) 20 random, size of (a)         agree 546.4 [504.0, 568.0]  s1agree 571.3 [535.0, 592.0]  qsat 66.5 [64.8, 67.5]  lat 38.1 [36.2, 39.7]  kib 277.9 [259.8, 299.2]  j 360.6 [338.1, 377.9]  m5 318.3 [304.0, 337.0]
+   (c') complements, size of (b)      agree 533.6 [477.0, 559.0]  s1agree 559.6 [509.0, 590.0]  qsat 66.9 [65.3, 69.7]  lat 38.8 [34.2, 43.9]  kib 284.9 [236.1, 345.5]  j 368.5 [315.5, 427.5]  m5 311.8 [261.0, 356.0]
+   (a) among (c): number of random subsets below / equal: agree 7/1, qsat 6/2, lat 1/0, kib 0/0, j 2/0, m5 18/0
+   (b) among (c'): number of random subsets below / equal: agree 3/0, qsat 4/1, lat 1/0, kib 1/0, j 1/0, m5 19/0
+   (a) vs (b): same route on 487/600 (random pairs (c) vs (c'): 467-546, median 518)
+      qsat (a) - (b)   +0.7 pp; |(c) - (c')| median 1.0, max 4.0, larger than |(a) - (b)| in 15/20
+      lat  (a) - (b)   +1.9 s; |(c) - (c')| median 1.6, max 7.5, larger than |(a) - (b)| in 9/20
+      kib  (a) - (b)  +20.5 KiB; |(c) - (c')| median 23.5, max 85.7, larger than |(a) - (b)| in 10/20
+      j    (a) - (b)  +23.1 J; |(c) - (c')| median 18.0, max 86.9, larger than |(a) - (b)| in 9/20

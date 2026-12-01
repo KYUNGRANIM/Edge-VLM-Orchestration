@@ -42,7 +42,7 @@ The analysis scripts are grouped by topic (see `analysis/README.md`).
 | Learned-cascade baselines and full operating curves | `analysis/main_results/learned_cascade.py`, `analysis/main_results/operating_points.py` |
 | Router behavior: agreement among agents, the Primary-Only gap, Stage 2 training versus deployment inputs, how much profiling the routers need | `analysis/router_analysis/` |
 | Latency accounting, network conditions, energy measurement, a shared Jetson | `analysis/system_costs/`, `revision/load_test/` |
-| Output processing: parsing rules, retries, prompt order, severity mapping | `analysis/output_checks/` |
+| Output processing: parsing rules, retries, prompt order, severity mapping | `analysis/output_checks/` (prompt-order output stored in `analysis/results/prompt_order_router_output.txt`) |
 | Generalization to another dataset | `revision/eidseg/` |
 | Comparison with the first submission | `revision/first_submission/`, `analysis/router_analysis/primary_only_gap.py` |
 
