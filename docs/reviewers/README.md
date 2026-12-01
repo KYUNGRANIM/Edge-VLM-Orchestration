@@ -5,7 +5,9 @@ script reads only files inside this repository and prints its results. Run them 
 `pip install -r requirements.txt`; `docs/reproducibility.md` records that each one was re-run and matched.
 
 Related pages: [`prompts.md`](prompts.md) (every prompt, verbatim) and
-[`human_evaluation.md`](human_evaluation.md) (the nine-rater check of the GPT-4o judge).
+[`human_evaluation.md`](human_evaluation.md) (the nine-rater check of the GPT-4o judge). The technical document
+[*Implementation and Reproducibility Details*](../implementation_and_reproducibility_details.pdf) collects the
+implementation details, the statistical and sensitivity analyses, and the human evaluation in one PDF.
 
 ## Results in the article
 

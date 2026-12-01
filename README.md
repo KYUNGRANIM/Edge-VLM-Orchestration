@@ -90,6 +90,8 @@ labels, and model responses to their images) remain subject to the terms of thos
 
 ## For reviewers
 
+- [`docs/implementation_and_reproducibility_details.pdf`](docs/implementation_and_reproducibility_details.pdf):
+  *Implementation and Reproducibility Details*, the technical document that accompanies the revised article.
 - [`docs/reviewers/README.md`](docs/reviewers/README.md): where each result in the article comes from and how to
   reproduce it, including the additional analyses in the response to reviewers.
 - [`docs/reviewers/prompts.md`](docs/reviewers/prompts.md): every prompt, verbatim.

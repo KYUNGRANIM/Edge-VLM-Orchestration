@@ -68,6 +68,18 @@ whose items appear in a different order, and the column widths of one table.
 | Removed 15 log files of the live run that no script reads (judge and watchdog text logs, and the inputs and logs of the re-scoring run). | `deployment/` |
 | Removed: internal drafts and notes, the first submission's notebook and figures (the revised article no longer uses their numbers), an exploratory script whose results are not reported, a superseded collection file, a corrupted SD-card log, and the dataset images. | — |
 
+## Added after the release
+
+These files were added or corrected on 2026-12-01. No analysis script verified above was changed.
+
+| Change | Files | Check |
+|---|---|---|
+| Corrected the Pi and Jetson decoding settings (the Pi model file's top-p of 0.9, Jetson's repetition penalty of 1.05) and described how Pi_B handles short fragments | `docs/runtime_specification.md` | Settings as read from the devices in November 2026 |
+| Explained which M5 prompt was tried first and stored the output of the prompt-order check | `docs/reviewers/prompts.md`, `analysis/results/prompt_order_router_output.txt` | `analysis/output_checks/prompt_order_router.py` was re-run and printed the same numbers |
+| Added a figure of latency against an assumed link rate | `analysis/system_costs/bandwidth_latency_plot.py`, `analysis/results/figures/bandwidth_latency.pdf` and `.png`, `analysis/results/bandwidth_latency.csv` | Uses `per_image()` of `analysis/system_costs/bandwidth_sensitivity.py`; at the link rates quoted in the response to reviewers it gives that script's values; repeated runs write identical files |
+| Removed the local home folder from file paths recorded in data and log files: `/Users/<name>/` became `~/` (6,852 occurrences in 45 files, mostly the `image_path` field of the EIDSeg judge records) | `heldout/results/labels/`, `profiling/results/pipeline_outputs/`, `revision/eidseg/`, `revision/first_submission/`, `revision/load_test/results/rep1_console.txt` | Apart from these strings every JSON record is unchanged; the 41 analysis scripts of the verification batch printed the same output before and after the change |
+| Added the technical document *Implementation and Reproducibility Details* | `docs/implementation_and_reproducibility_details.pdf` | The scripts behind its new statistics and bandwidth section (`paired_statistics.py`, `event_bootstrap.py`, `robustness_supplement.py`, `bandwidth_sensitivity.py`) were re-run on 2026-12-01 and printed its numbers; its other numbers are those verified above |
+
 ## Not re-run
 
 - New executions on the M5, Pi, or Jetson devices, a PlatformIO firmware build, and the load test in
