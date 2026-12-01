@@ -10,8 +10,8 @@ Each script prints its results; run it from the repository root, for example
 | `sensitivity/` | Cost weights, quality weights, the reference tolerance, cost-matching sources, and near-duplicate images |
 | `router_analysis/` | Agreement among agents, the Primary-Only gap, Stage 2 training versus deployment inputs, and how much profiling the routers need |
 | `robustness/` | Multiple comparisons, event-level resampling, and leave-one-event-out evaluation |
-| `system_costs/` | Latency accounting, network conditions, power measurements, and a shared Jetson |
+| `system_costs/` | Latency accounting, network conditions (with the figure of latency against the link rate, `bandwidth_latency_plot.py`), power measurements, and a shared Jetson |
 | `output_checks/` | Parsing rules, retries, prompt order, and severity mapping, checked against the stored responses |
-| `results/` | Figures and tables written by the scripts |
+| `results/` | Figures and tables written by the scripts, and the stored output of `output_checks/prompt_order_router.py` |
 
 Most scripts reuse `main_results/results_table.py` for the data and the cost accounting.

@@ -23,7 +23,7 @@ Related pages: [`prompts.md`](prompts.md) (every prompt, verbatim) and
 | Power measurements and their repeatability | `analysis/system_costs/power_summary.py` |
 | Profiling cost (device-hours, energy) | `analysis/router_analysis/profiling_requirements.py`, `analysis/router_analysis/profiling_cost.py` |
 | EIDSeg results | `revision/eidseg/runtime/pipeline/paper_numbers_eidseg.py` |
-| Low-bandwidth latency scenario | `analysis/system_costs/bandwidth_sensitivity.py` |
+| Low-bandwidth latency scenario | `analysis/system_costs/bandwidth_sensitivity.py`; the figure of latency against the link rate: `analysis/system_costs/bandwidth_latency_plot.py` (writes `analysis/results/figures/bandwidth_latency.pdf` and `analysis/results/bandwidth_latency.csv`) |
 | Fig. 4 and Fig. 5 | `analysis/main_results/figures.py` (writes `analysis/results/figures/`) |
 
 The image-distribution traffic for the two auxiliary M5 devices (about 460 KiB per request) is two copies of the

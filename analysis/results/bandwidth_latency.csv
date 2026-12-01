@@ -1,0 +1,144 @@
+scenario,method,link,assumed_rate_mbit_s,mean_latency_s,p95_latency_s
+measured,Our policy,as measured,,39.503,89.432
+measured,Fixed-Termination@Pi,as measured,,66.21,91.845
+measured,Direct@Jetson,as measured,,13.447,20.334
+link_to_jetson,Our policy,Pi-Jetson,0.02,61.937,193.007
+link_to_jetson,Our policy,Pi-Jetson,0.025,57.448,167.108
+link_to_jetson,Our policy,Pi-Jetson,0.0315,53.743,150.727
+link_to_jetson,Our policy,Pi-Jetson,0.04,50.715,134.912
+link_to_jetson,Our policy,Pi-Jetson,0.05,48.47,124.832
+link_to_jetson,Our policy,Pi-Jetson,0.063,46.618,115.497
+link_to_jetson,Our policy,Pi-Jetson,0.08,45.103,107.638
+link_to_jetson,Our policy,Pi-Jetson,0.1,43.981,104.224
+link_to_jetson,Our policy,Pi-Jetson,0.125,43.083,99.396
+link_to_jetson,Our policy,Pi-Jetson,0.16,42.298,96.327
+link_to_jetson,Our policy,Pi-Jetson,0.2,41.737,95.173
+link_to_jetson,Our policy,Pi-Jetson,0.25,41.288,94.429
+link_to_jetson,Our policy,Pi-Jetson,0.315,40.917,92.048
+link_to_jetson,Our policy,Pi-Jetson,0.4,40.614,91.785
+link_to_jetson,Our policy,Pi-Jetson,0.5,40.39,91.267
+link_to_jetson,Our policy,Pi-Jetson,0.63,40.205,91.255
+link_to_jetson,Our policy,Pi-Jetson,0.8,40.053,91.102
+link_to_jetson,Our policy,Pi-Jetson,1.0,39.941,90.717
+link_to_jetson,Our policy,Pi-Jetson,1.25,39.851,90.688
+link_to_jetson,Our policy,Pi-Jetson,1.6,39.773,90.013
+link_to_jetson,Our policy,Pi-Jetson,2.0,39.717,89.743
+link_to_jetson,Our policy,Pi-Jetson,2.5,39.672,89.557
+link_to_jetson,Our policy,Pi-Jetson,3.15,39.635,89.432
+link_to_jetson,Our policy,Pi-Jetson,4.0,39.604,89.432
+link_to_jetson,Our policy,Pi-Jetson,5.0,39.582,89.432
+link_to_jetson,Our policy,Pi-Jetson,6.3,39.563,89.432
+link_to_jetson,Our policy,Pi-Jetson,8.0,39.548,89.432
+link_to_jetson,Our policy,Pi-Jetson,10.0,39.537,89.432
+link_to_jetson,Our policy,Pi-Jetson,12.5,39.528,89.432
+link_to_jetson,Our policy,Pi-Jetson,16.0,39.52,89.432
+link_to_jetson,Our policy,Pi-Jetson,20.0,39.515,89.432
+link_to_jetson,Our policy,Pi-Jetson,25.0,39.51,89.432
+link_to_jetson,Our policy,Pi-Jetson,31.5,39.506,89.432
+link_to_jetson,Our policy,Pi-Jetson,40.0,39.503,89.432
+link_to_jetson,Our policy,Pi-Jetson,50.0,39.501,89.432
+link_to_jetson,Direct@Jetson,camera-Jetson upload,0.02,105.933,208.758
+link_to_jetson,Direct@Jetson,camera-Jetson upload,0.025,87.084,169.416
+link_to_jetson,Direct@Jetson,camera-Jetson upload,0.0315,71.526,136.943
+link_to_jetson,Direct@Jetson,camera-Jetson upload,0.04,58.81,110.403
+link_to_jetson,Direct@Jetson,camera-Jetson upload,0.05,49.385,91.057
+link_to_jetson,Direct@Jetson,camera-Jetson upload,0.063,41.606,75.043
+link_to_jetson,Direct@Jetson,camera-Jetson upload,0.08,35.25,61.941
+link_to_jetson,Direct@Jetson,camera-Jetson upload,0.1,30.541,51.733
+link_to_jetson,Direct@Jetson,camera-Jetson upload,0.125,26.775,44.813
+link_to_jetson,Direct@Jetson,camera-Jetson upload,0.16,23.486,38.897
+link_to_jetson,Direct@Jetson,camera-Jetson upload,0.2,21.154,33.323
+link_to_jetson,Direct@Jetson,camera-Jetson upload,0.25,19.317,29.369
+link_to_jetson,Direct@Jetson,camera-Jetson upload,0.315,17.824,26.286
+link_to_jetson,Direct@Jetson,camera-Jetson upload,0.4,16.635,23.69
+link_to_jetson,Direct@Jetson,camera-Jetson upload,0.5,15.778,22.413
+link_to_jetson,Direct@Jetson,camera-Jetson upload,0.63,15.098,22.027
+link_to_jetson,Direct@Jetson,camera-Jetson upload,0.8,14.57,21.895
+link_to_jetson,Direct@Jetson,camera-Jetson upload,1.0,14.201,21.432
+link_to_jetson,Direct@Jetson,camera-Jetson upload,1.25,13.921,21.319
+link_to_jetson,Direct@Jetson,camera-Jetson upload,1.6,13.704,20.544
+link_to_jetson,Direct@Jetson,camera-Jetson upload,2.0,13.577,20.411
+link_to_jetson,Direct@Jetson,camera-Jetson upload,2.5,13.504,20.411
+link_to_jetson,Direct@Jetson,camera-Jetson upload,3.15,13.464,20.334
+link_to_jetson,Direct@Jetson,camera-Jetson upload,4.0,13.451,20.334
+link_to_jetson,Direct@Jetson,camera-Jetson upload,5.0,13.448,20.334
+link_to_jetson,Direct@Jetson,camera-Jetson upload,6.3,13.447,20.334
+link_to_jetson,Direct@Jetson,camera-Jetson upload,8.0,13.447,20.334
+link_to_jetson,Direct@Jetson,camera-Jetson upload,10.0,13.447,20.334
+link_to_jetson,Direct@Jetson,camera-Jetson upload,12.5,13.447,20.334
+link_to_jetson,Direct@Jetson,camera-Jetson upload,16.0,13.447,20.334
+link_to_jetson,Direct@Jetson,camera-Jetson upload,20.0,13.447,20.334
+link_to_jetson,Direct@Jetson,camera-Jetson upload,25.0,13.447,20.334
+link_to_jetson,Direct@Jetson,camera-Jetson upload,31.5,13.447,20.334
+link_to_jetson,Direct@Jetson,camera-Jetson upload,40.0,13.447,20.334
+link_to_jetson,Direct@Jetson,camera-Jetson upload,50.0,13.447,20.334
+both_links,Our policy,camera-Pi and Pi-Jetson,0.02,157.766,424.379
+both_links,Our policy,camera-Pi and Pi-Jetson,0.025,133.923,356.619
+both_links,Our policy,camera-Pi and Pi-Jetson,0.0315,114.243,300.666
+both_links,Our policy,camera-Pi and Pi-Jetson,0.04,98.159,254.678
+both_links,Our policy,camera-Pi and Pi-Jetson,0.05,86.238,219.011
+both_links,Our policy,camera-Pi and Pi-Jetson,0.063,76.398,189.559
+both_links,Our policy,camera-Pi and Pi-Jetson,0.08,68.356,164.667
+both_links,Our policy,camera-Pi and Pi-Jetson,0.1,62.395,147.806
+both_links,Our policy,camera-Pi and Pi-Jetson,0.125,57.627,135.349
+both_links,Our policy,camera-Pi and Pi-Jetson,0.16,53.454,124.484
+both_links,Our policy,camera-Pi and Pi-Jetson,0.2,50.474,117.643
+both_links,Our policy,camera-Pi and Pi-Jetson,0.25,48.09,109.018
+both_links,Our policy,camera-Pi and Pi-Jetson,0.315,46.122,103.308
+both_links,Our policy,camera-Pi and Pi-Jetson,0.4,44.513,99.543
+both_links,Our policy,camera-Pi and Pi-Jetson,0.5,43.321,96.597
+both_links,Our policy,camera-Pi and Pi-Jetson,0.63,42.337,95.24
+both_links,Our policy,camera-Pi and Pi-Jetson,0.8,41.533,93.452
+both_links,Our policy,camera-Pi and Pi-Jetson,1.0,40.937,92.403
+both_links,Our policy,camera-Pi and Pi-Jetson,1.25,40.46,91.858
+both_links,Our policy,camera-Pi and Pi-Jetson,1.6,40.043,91.022
+both_links,Our policy,camera-Pi and Pi-Jetson,2.0,39.745,90.633
+both_links,Our policy,camera-Pi and Pi-Jetson,2.5,39.506,90.177
+both_links,Our policy,camera-Pi and Pi-Jetson,3.15,39.309,89.583
+both_links,Our policy,camera-Pi and Pi-Jetson,4.0,39.149,89.314
+both_links,Our policy,camera-Pi and Pi-Jetson,5.0,39.029,89.114
+both_links,Our policy,camera-Pi and Pi-Jetson,6.3,38.931,88.975
+both_links,Our policy,camera-Pi and Pi-Jetson,8.0,38.85,88.898
+both_links,Our policy,camera-Pi and Pi-Jetson,10.0,38.791,88.694
+both_links,Our policy,camera-Pi and Pi-Jetson,12.5,38.743,88.615
+both_links,Our policy,camera-Pi and Pi-Jetson,16.0,38.701,88.545
+both_links,Our policy,camera-Pi and Pi-Jetson,20.0,38.672,88.495
+both_links,Our policy,camera-Pi and Pi-Jetson,25.0,38.648,88.456
+both_links,Our policy,camera-Pi and Pi-Jetson,31.5,38.628,88.423
+both_links,Our policy,camera-Pi and Pi-Jetson,40.0,38.612,88.396
+both_links,Our policy,camera-Pi and Pi-Jetson,50.0,38.6,88.376
+both_links,Fixed-Termination@Pi,camera-Pi,0.02,158.697,255.916
+both_links,Fixed-Termination@Pi,camera-Pi,0.025,139.847,220.096
+both_links,Fixed-Termination@Pi,camera-Pi,0.0315,124.289,197.148
+both_links,Fixed-Termination@Pi,camera-Pi,0.04,111.573,175.162
+both_links,Fixed-Termination@Pi,camera-Pi,0.05,102.149,154.635
+both_links,Fixed-Termination@Pi,camera-Pi,0.063,94.369,139.569
+both_links,Fixed-Termination@Pi,camera-Pi,0.08,88.012,129.149
+both_links,Fixed-Termination@Pi,camera-Pi,0.1,83.299,121.375
+both_links,Fixed-Termination@Pi,camera-Pi,0.125,79.529,118.228
+both_links,Fixed-Termination@Pi,camera-Pi,0.16,76.231,110.493
+both_links,Fixed-Termination@Pi,camera-Pi,0.2,73.875,107.958
+both_links,Fixed-Termination@Pi,camera-Pi,0.25,71.99,102.912
+both_links,Fixed-Termination@Pi,camera-Pi,0.315,70.434,100.758
+both_links,Fixed-Termination@Pi,camera-Pi,0.4,69.162,98.367
+both_links,Fixed-Termination@Pi,camera-Pi,0.5,68.22,96.573
+both_links,Fixed-Termination@Pi,camera-Pi,0.63,67.442,95.415
+both_links,Fixed-Termination@Pi,camera-Pi,0.8,66.806,93.754
+both_links,Fixed-Termination@Pi,camera-Pi,1.0,66.335,92.587
+both_links,Fixed-Termination@Pi,camera-Pi,1.25,65.958,91.968
+both_links,Fixed-Termination@Pi,camera-Pi,1.6,65.628,91.637
+both_links,Fixed-Termination@Pi,camera-Pi,2.0,65.392,91.4
+both_links,Fixed-Termination@Pi,camera-Pi,2.5,65.204,91.278
+both_links,Fixed-Termination@Pi,camera-Pi,3.15,65.048,91.214
+both_links,Fixed-Termination@Pi,camera-Pi,4.0,64.921,91.161
+both_links,Fixed-Termination@Pi,camera-Pi,5.0,64.827,91.122
+both_links,Fixed-Termination@Pi,camera-Pi,6.3,64.749,90.777
+both_links,Fixed-Termination@Pi,camera-Pi,8.0,64.685,90.659
+both_links,Fixed-Termination@Pi,camera-Pi,10.0,64.638,90.612
+both_links,Fixed-Termination@Pi,camera-Pi,12.5,64.601,90.575
+both_links,Fixed-Termination@Pi,camera-Pi,16.0,64.568,90.542
+both_links,Fixed-Termination@Pi,camera-Pi,20.0,64.544,90.518
+both_links,Fixed-Termination@Pi,camera-Pi,25.0,64.525,90.499
+both_links,Fixed-Termination@Pi,camera-Pi,31.5,64.51,90.484
+both_links,Fixed-Termination@Pi,camera-Pi,40.0,64.497,90.471
+both_links,Fixed-Termination@Pi,camera-Pi,50.0,64.488,90.462
