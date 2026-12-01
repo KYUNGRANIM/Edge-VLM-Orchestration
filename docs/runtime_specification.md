@@ -8,8 +8,12 @@ device servers `deployment/servers/`, feature code `profiling/code/pipeline/comm
 | Agent | Device | Model and runtime | Decoding | Image given to the model | Retries |
 |---|---|---|---|---|---|
 | M5_A, M5_B, M5_C | M5Stack CoreS3 + Module LLM (AX630C NPU) | InternVL2.5-1B, module build `internvl2.5-1b-364-ax630c` | `max_token_len` 300. The module API exposes no temperature, top-p, top-k or seed, so the module's defaults apply | JPEG downscaled on the device to a 640-pixel long side (short side at least 300 pixels) | One retry with the role's backup prompt when the answer fails the text check (Section 5.3) |
-| Pi_A, Pi_B | Raspberry Pi 5 | SmolVLM2-2.2B-Instruct through Ollama (`ahmadwaqar/smolvlm2-2.2b-instruct`) | temperature 0.2, seed 42, top-k and top-p not set (Ollama defaults), `num_predict` 80 (Pi_A) and 40 (Pi_B), token log-probabilities returned | Original image file | Pi_A: one format retry. Pi_B: up to two (Section 5.1, 5.2) |
-| Jetson | Jetson Orin Nano | Qwen2.5-VL-3B-Instruct on vLLM 0.7.4 (container `dustynv/vllm:0.7.4-r36.4.0-cu128-24.04`), bitsandbytes 4-bit weights, `--max-model-len 4096 --max-num-seqs 1 --gpu-memory-utilization 0.65` | temperature 0.3, seed 42, top-k and top-p not set, `max_tokens` 220 (main call) and 80 (repair call) | Resized to a 768-pixel long side, JPEG quality 85; on a call failure retried at 640, 512 and 384 | One repair call for the countermeasure line (Section 5.4) |
+| Pi_A, Pi_B | Raspberry Pi 5 | SmolVLM2-2.2B-Instruct through Ollama 0.14.2 (`ahmadwaqar/smolvlm2-2.2b-instruct`, model ID `80475fa44dcd`, GGUF Q8_0) | temperature 0.2 and seed 42 in every request. The requests set no top-k or top-p, so the model file's `top_p` 0.9 and Ollama's default top-k apply; the model file's temperature 0.7 is overridden. `num_predict` 80 (Pi_A) and 40 (Pi_B); token log-probabilities returned | Original image file | Pi_A: one format retry. Pi_B: up to two (Section 5.1, 5.2) |
+| Jetson | Jetson Orin Nano | Qwen2.5-VL-3B-Instruct on vLLM 0.7.4 (container `dustynv/vllm:0.7.4-r36.4.0-cu128-24.04`), bitsandbytes 4-bit weights, `--max-model-len 4096 --max-num-seqs 1 --gpu-memory-utilization 0.65` | temperature 0.3 and seed 42 in every request; top-k and top-p not set, so vLLM's defaults apply (top-p 1.0, no top-k filtering); repetition penalty 1.05 from the model's `generation_config.json`, which vLLM 0.7.4 applies by default; `max_tokens` 220 (main call) and 80 (repair call) | Resized to a 768-pixel long side, JPEG quality 85; on a call failure retried at 640, 512 and 384 | One repair call for the countermeasure line (Section 5.4) |
+
+The Pi and Jetson serving settings were read from the devices in November 2026: `ollama show` on both Pis, and the
+vLLM service file and the model's `generation_config.json` on the Jetson. The vLLM container logs were not kept, so
+the use of the repetition penalty is inferred from that configuration.
 
 ## 2. Prompts (verbatim)
 
@@ -316,9 +320,20 @@ character; +1 an opener "a scene of destruction/devastation/extensive/severe"; +
 (the Pi_A lists). The gate passes at 5 or fewer; a retry is made when the text is empty, under 5 words or fails the
 gate. The kept answer maximises +5 label present, +3 at least 5 words, minus the penalty, plus the visual words.
 
+One failure has its own handling: an answer of fewer than four words that contains "U.S." or a variant such as
+"US" (`is_short_landmark_fragment`). If the main or the retry answer is such a fragment, one more call is made with
+the short-fragment retry prompt (Section 2) and its answer joins the candidates. If the kept answer is still such a
+fragment, it is replaced by the fixed sentence "Standing water covers the paved area near vehicles and buildings,
+creating a possible flooding hazard." (`PI_B_WATER_LANDMARK_FALLBACK`). The short-fragment retry was not observed in
+the live-run logs, and the fixed sentence appears in no stored answer (profiling, held-out, live run, EIDSeg).
+
 ### 5.3 M5
 First the role's sentences are cleaned (5.3.2). The cleaned answer is then accepted when all of 5.3.1 hold; otherwise
 the backup prompt is tried once.
+
+The live-run firmware always tries the main prompt first. The collection firmware used for profiling and for the
+held-out all-tier collection tried the backup prompt first for images with an odd index; see
+[`reviewers/prompts.md`](reviewers/prompts.md#which-m5-prompt-was-tried-first) for the rule and its effect on the routers.
 
 #### 5.3.1 Acceptance
 - 12-500 characters, ASCII only, at least 5 words; at most 50 words for M5_A and 35 for M5_B and M5_C
@@ -446,3 +461,10 @@ M5_C harm to people; Pi_A situation and action, Pi_B a damage description. Pi ag
 M5_A's category is correct in 82.3% / 81.7% of images when all three M5 agents agree, 56.4% / 49.7% when two agree and
 34.1% / 22.6% when all differ (profiling / rerun). Pi_A's category is correct in 81.9% / 85.4% when the two Pi agents
 agree and 41.7% / 49.5% when they differ.
+
+On the rerun, M5_A's answer passes Q-Sat for 67.2%, 45.4% and 24.5% of the images when three, two or none of the M5
+agents agree, and Pi_A's answer for 78.3% and 42.4% of the 297 escalated images when the two Pi agents agree or differ
+(`analysis/router_analysis/consistency_stats.py`). Agreement is therefore associated with answer quality, but running
+the auxiliary agents is not shown to improve the whole policy: Primary-Only Routing, which drops the auxiliary answers,
+reaches 65.3% Q-Sat against 66.2% (exact McNemar test, p = 0.53) with less communication (139 vs 291 KiB) and less
+estimated active energy (228.6 vs 376.2 J) (`analysis/main_results/paper_numbers.py`).
