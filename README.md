@@ -58,7 +58,7 @@ deployment/    the deployed system: M5 firmware, Pi and Jetson servers, trained 
                600 held-out images
 analysis/      scripts that compute the article's tables, figures, and statistics
 revision/      material added during the review: human evaluation of the judge, EIDSeg experiments, a load test,
-               label checks, and the deployment of the first submission
+               a replay on earlier response collections, label checks, and the deployment of the first submission
 docs/          runtime specification, reproducibility record, and documentation for reviewers
 ```
 

@@ -7,7 +7,8 @@ script reads only files inside this repository and prints its results. Run them 
 Related pages: [`prompts.md`](prompts.md) (every prompt, verbatim) and
 [`human_evaluation.md`](human_evaluation.md) (the nine-rater check of the GPT-4o judge). The technical document
 [*Implementation and Reproducibility Details*](../implementation_and_reproducibility_details.pdf) collects the
-implementation details, the statistical and sensitivity analyses, and the human evaluation in one PDF.
+implementation details, the statistical and sensitivity analyses, the human evaluation, and the additional
+baselines, replays, and evaluations reported in the response to reviewers in one PDF.
 
 ## Results in the article
 
@@ -42,10 +43,12 @@ The analysis scripts are grouped by topic (see `analysis/README.md`).
 | Multiple comparisons, event-level resampling, leave-one-event-out evaluation | `analysis/robustness/` |
 | Cost weights, quality weights, the reference tolerance, cost-matching sources, near-duplicate images | `analysis/sensitivity/` |
 | Learned-cascade baselines and full operating curves | `analysis/main_results/learned_cascade.py`, `analysis/main_results/operating_points.py` |
+| Learned cascade with fixed 0.50 thresholds; reference-guided versus current-response training targets with the routing inputs held fixed | `analysis/main_results/supervision_targets.py` (output stored in `analysis/results/supervision_targets_output.txt`) |
+| Every policy replayed on the earlier all-tier response collections (MEDIC and EIDSeg), with the fixed-count permutation tests | `revision/earlier_response_replay/earlier_response_replay.py` (outputs stored in `revision/earlier_response_replay/results/`) |
 | Router behavior: agreement among agents, the Primary-Only gap, Stage 2 training versus deployment inputs, how much profiling the routers need | `analysis/router_analysis/` |
 | Latency accounting, network conditions, energy measurement, a shared Jetson | `analysis/system_costs/`, `revision/load_test/` |
 | Output processing: parsing rules, retries, prompt order, severity mapping | `analysis/output_checks/` (prompt-order output stored in `analysis/results/prompt_order_router_output.txt`) |
-| Generalization to another dataset | `revision/eidseg/` |
+| Generalization to another dataset | `revision/eidseg/`; the MEDIC-trained routers replayed on EIDSeg: `revision/eidseg/runtime/pipeline/medic_routers_on_eidseg.py` |
 | Comparison with the first submission | `revision/first_submission/`, `analysis/router_analysis/primary_only_gap.py` |
 
 Each script's docstring states what it computes.
