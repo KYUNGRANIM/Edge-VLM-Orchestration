@@ -1,0 +1,29 @@
+1. TRAINING IMAGES AND TF-IDF VOCABULARIES (profiling set)
+  Stage 1, FrugalGPT-style scorer:   5526 images, 14106 terms
+  Stage 1, reference-guided router:  5526 images, 14106 terms (same images; identical features: True)
+  Stage 2, FrugalGPT-style scorer:   5526 images, 8674 terms
+  Stage 2, reference-guided router:  3142 images (reference tier Pi or Jetson), 6495 terms (identical features to the FrugalGPT-style scorer: False)
+  Stage 2, control scorer:           3142 images (the same images), 6495 terms (identical features to the reference-guided router: True)
+  Pi answers passing Q-Sat: 60.5% of all images, 68.0% of the 3142 images
+
+2. HELD-OUT 600 IMAGES (run answer set, Table I cost accounting)
+  Policy                                                                                      Q-Sat within tol.  mean Q  lat s   KiB       J   M5/Pi/Jet
+  FrugalGPT-inspired, fixed 0.50 thresholds                                                    68.7        57.7   0.729   37.1   159   224.4   324/149/127
+  FrugalGPT-inspired, fixed 0.50 thresholds, Stage 2 trained on the reference-guided images    67.2        56.2   0.721   36.5   135   218.1   324/177/99
+  Reference-guided LR routers, 0.50 cutoffs                                                    70.0        63.0   0.746   44.0   177   276.4   256/203/141
+
+3. PAIRED COMPARISONS (95% image-paired bootstrap intervals, 2,000 resamples)
+
+  Reference-guided LR routers, 0.50 cutoffs  minus  FrugalGPT-inspired, fixed 0.50 thresholds, Stage 2 trained on the reference-guided images
+     Q-Sat             +2.8 pp [+0.2, +5.3], McNemar p=0.050 (42/25)
+     within tolerance  +6.8 pp [+3.0, +10.8], McNemar p=0.001 (89/48)
+     mean quality      +0.025 [+0.012, +0.038]
+     latency +20.5% [+12.8, +28.3]   communication +30.5% [+7.6, +57.9]   energy +26.7% [+16.7, +37.3]
+     same termination tier for 397 of 600 images
+
+  FrugalGPT-inspired, fixed 0.50 thresholds, Stage 2 trained on the reference-guided images  minus  FrugalGPT-inspired, fixed 0.50 thresholds
+     Q-Sat             -1.5 pp [-3.0, -0.2], McNemar p=0.049 (4/13)
+     within tolerance  -1.5 pp [-3.0, +0.0], McNemar p=0.064 (5/14)
+     mean quality      -0.008 [-0.014, -0.002]
+     latency -1.5% [-2.1, -1.0]   communication -14.8% [-22.8, -6.1]   energy -2.8% [-3.9, -1.8]
+     same termination tier for 568 of 600 images

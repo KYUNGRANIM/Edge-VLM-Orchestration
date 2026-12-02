@@ -44,7 +44,7 @@ The analysis scripts are grouped by topic (see `analysis/README.md`).
 | Multiple comparisons, event-level resampling, leave-one-event-out evaluation | `analysis/robustness/` |
 | Cost weights, quality weights, the reference tolerance, cost-matching sources, near-duplicate images | `analysis/sensitivity/` |
 | Learned-cascade baselines and full operating curves | `analysis/main_results/learned_cascade.py`, `analysis/main_results/operating_points.py` |
-| Learned cascade with fixed 0.50 thresholds; reference-guided versus current-response training targets with the routing inputs held fixed | `analysis/main_results/supervision_targets.py` (output stored in `analysis/results/supervision_targets_output.txt`) |
+| Learned cascade with fixed 0.50 thresholds; reference-guided versus current-response training targets with the routing inputs held fixed | `analysis/main_results/supervision_targets.py` (output stored in `analysis/results/supervision_targets_output.txt`); the same comparison with the Stage 2 training images also held fixed: `analysis/main_results/supervision_targets_matched.py` (output stored in `analysis/results/supervision_targets_matched_output.txt`) |
 | Every policy replayed on the earlier all-tier response collections (MEDIC and EIDSeg), with the fixed-count permutation tests | `revision/earlier_response_replay/earlier_response_replay.py` (outputs stored in `revision/earlier_response_replay/results/`) |
 | Router behavior: agreement among agents, the Primary-Only gap, Stage 2 training versus deployment inputs, how much profiling the routers need | `analysis/router_analysis/` |
 | Latency accounting, network conditions, energy measurement, a shared Jetson | `analysis/system_costs/`, `revision/load_test/` |
