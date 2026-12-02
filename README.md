@@ -5,6 +5,29 @@ Quality–cost-aware orchestration of vision-language models (VLMs) across a hie
 This repository contains the code, prompts, and data for the article *Hierarchical Edge VLM Inference in Practice:
 Quality–Cost-Aware Runtime Orchestration* (submitted to IEEE Communications Magazine).
 
+## Technical documentation for reviewers
+
+The technical document *Implementation and Reproducibility Details* accompanies the revised article. It is provided as
+[one PDF](docs/implementation_and_reproducibility_details.pdf) and, with the same text, in seven parts:
+
+| Part | Contents |
+|---|---|
+| [1. Implementation details](reviewer_materials/01_Implementation_Details.pdf) | Repository and verification record, prototype configuration, models and decoding settings, routing features, confidence rules |
+| [2. Prompts and parsing rules](reviewer_materials/02_Prompts_and_Parsing_Rules.pdf) | Every prompt verbatim, prompt order, response processing, category and severity parsing rules, stored-output verification |
+| [3. Quality metric and human validation](reviewer_materials/03_Quality_Metric_and_Human_Validation.pdf) | Quality score, nine-rater evaluation of the GPT-4o judge, scoring repeatability, sensitivity to weights, tolerance, and threshold |
+| [4. Baselines and routing analysis](reviewer_materials/04_Baselines_and_Routing_Analysis.pdf) | Direct execution, FrugalGPT-inspired cascades, fixed thresholds, reference-guided versus current-response supervision, ablations |
+| [5. Statistical robustness](reviewer_materials/05_Statistical_Robustness.pdf) | Paired intervals and tests, replay on earlier response collections, near-duplicate audit, leave-one-event-out evaluation |
+| [6. Additional dataset evaluation](reviewer_materials/06_Additional_Dataset_Evaluation.pdf) | EIDSeg: label derivation, results, scope, transfer of the MEDIC-trained routers |
+| [7. Bandwidth, concurrency, and scalability](reviewer_materials/07_Bandwidth_Concurrency_and_Scalability.pdf) | Link-bandwidth sensitivity, concurrent-request load test, shared-Jetson projection, latency distribution |
+
+Related pages:
+
+- [`docs/reviewers/README.md`](docs/reviewers/README.md): where each result in the article comes from and how to
+  reproduce it, including the additional analyses in the response to reviewers.
+- [`docs/reviewers/prompts.md`](docs/reviewers/prompts.md): every prompt, verbatim.
+- [`docs/reviewers/human_evaluation.md`](docs/reviewers/human_evaluation.md): the nine-rater check of the GPT-4o judge.
+- [`docs/reproducibility.md`](docs/reproducibility.md): what was re-run for this release and what matched.
+
 ## Overview
 
 Small edge devices can run VLMs next to a camera, but their responses are weaker; larger devices give better responses
@@ -59,7 +82,10 @@ deployment/    the deployed system: M5 firmware, Pi and Jetson servers, trained 
 analysis/      scripts that compute the article's tables, figures, and statistics
 revision/      material added during the review: human evaluation of the judge, EIDSeg experiments, a load test,
                a replay on earlier response collections, label checks, and the deployment of the first submission
-docs/          runtime specification, reproducibility record, and documentation for reviewers
+docs/          runtime specification, reproducibility record, guides for reviewers, and the complete technical
+               document
+reviewer_materials/
+               the technical document in seven parts
 ```
 
 ## Getting started
@@ -87,13 +113,3 @@ and the human ratings. Not included: the MEDIC and EIDSeg images; the manifests 
 
 The code is released under the MIT License (`LICENSE`). Files derived from the MEDIC and EIDSeg datasets (manifests,
 labels, and model responses to their images) remain subject to the terms of those datasets.
-
-## For reviewers
-
-- [`docs/implementation_and_reproducibility_details.pdf`](docs/implementation_and_reproducibility_details.pdf):
-  *Implementation and Reproducibility Details*, the technical document that accompanies the revised article.
-- [`docs/reviewers/README.md`](docs/reviewers/README.md): where each result in the article comes from and how to
-  reproduce it, including the additional analyses in the response to reviewers.
-- [`docs/reviewers/prompts.md`](docs/reviewers/prompts.md): every prompt, verbatim.
-- [`docs/reviewers/human_evaluation.md`](docs/reviewers/human_evaluation.md): the nine-rater check of the GPT-4o judge.
-- [`docs/reproducibility.md`](docs/reproducibility.md): what was re-run for this release and what matched.

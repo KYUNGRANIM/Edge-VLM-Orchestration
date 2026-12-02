@@ -8,7 +8,8 @@ Related pages: [`prompts.md`](prompts.md) (every prompt, verbatim) and
 [`human_evaluation.md`](human_evaluation.md) (the nine-rater check of the GPT-4o judge). The technical document
 [*Implementation and Reproducibility Details*](../implementation_and_reproducibility_details.pdf) collects the
 implementation details, the statistical and sensitivity analyses, the human evaluation, and the additional
-baselines, replays, and evaluations reported in the response to reviewers in one PDF.
+baselines, replays, and evaluations reported in the response to reviewers in one PDF; the same text is provided in
+seven parts in [`reviewer_materials/`](../../reviewer_materials/).
 
 ## Results in the article
 
