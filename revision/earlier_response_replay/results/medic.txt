@@ -1,0 +1,27 @@
+MEDIC held-out 600 images: every policy routed and scored on the earlier all-tier answers only
+checks: deployed routers reproduce the live run's routes on its answers: 600/600; FrugalGPT-inspired scorers identical to learned_cascade.py: True; thresholds cost-matched (0.75, 0.6), quality-constrained (0.55, 0.6); Confidence-Only (4,4)
+
+Method                                     | run set |             earlier answer set (this replay)             | Ours minus method, earlier set
+                                           |   Q-Sat |  Q-Sat  lat s   KiB      J     M5/Pi/Jet  same tier | Q-Sat pp [95% CI], McNemar p
+Fixed-Termination@M5                       |    52.3 |   48.0    9.2     0   11.2       600/0/0    600/600 | +20.0 [+16.0, +24.0], p=0.000 (148/28)
+Fixed-Termination@Pi                       |    64.3 |   64.3   66.2   230  428.7       0/600/0    600/600 |  +3.7 [+0.2, +7.2], p=0.063 (75/53)
+Fixed-Termination@Jetson                   |    76.0 |   75.2   77.9   460  559.6       0/0/600    600/600 |  -7.2 [-11.0, -3.3], p=0.000 (48/91)
+Direct@Pi                                  |    64.3 |   64.3   57.0   230  417.5       0/600/0    600/600 |  +3.7 [+0.2, +7.2], p=0.063 (75/53)
+Direct@Jetson                              |    76.0 |   75.2   13.4   230  130.9       0/0/600    600/600 |  -7.2 [-11.0, -3.3], p=0.000 (48/91)
+Confidence-Only (4,4)                      |    68.5 |   66.8   56.3   283  378.5   167/116/317    422/600 |  +1.2 [-3.0, +5.3], p=0.639 (85/78)
+FrugalGPT-inspired, cost-matched           |    75.0 |   75.5   62.4   314  419.7    83/258/259    495/600 |  -7.5 [-11.2, -4.0], p=0.000 (37/82)
+FrugalGPT-inspired, quality-constrained    |    71.7 |   69.8   43.2   238  272.4   266/142/192    372/600 |  -1.8 [-5.5, +1.7], p=0.351 (52/63)
+Primary-Only Routing                       |    65.3 |   65.2   39.8   178  243.3   293/194/113    328/600 |  +2.8 [+0.7, +5.0], p=0.019 (32/15)
+M5Stack--Pi Cascade                        |    62.8 |   63.5   39.9   274  383.2     267/333/0    336/600 |  +4.5 [+2.3, +6.8], p=0.000 (37/10)
+M5Stack--Jetson Cascade                    |    67.5 |   68.2   15.7   144   99.0     267/0/333    336/600 |  -0.2 [-2.5, +2.2], p=1.000 (26/27)
+Consistency-Aware Routing (Ours)           |    66.2 |   68.0   42.9   345  416.2   267/182/151    332/600 | -
+Quality--Cost Reference                    |    86.8 |   87.0   46.4   210  296.0   237/200/163    366/600 | -19.0 [-22.2, -16.0], p=0.000 (1/115)
+
+Ours relative to Fixed-Termination@Pi on the earlier set (95% image-paired bootstrap CI):
+  latency                   -35.2% [-39.3, -31.4]
+  communication             +49.9% [+32.5, +67.3]
+  estimated active energy    -2.9% [-10.0, +4.0]
+
+Fixed-count permutation test (5,000 assignments preserving the policy's own termination counts; one-sided):
+  run     set: counts 303/157/140  learned 66.17%  random mean 60.98% (2.5-97.5%: 58.33-63.50%, max 65.17%)  p=0.0002  | energy learned 376.2 J vs random mean 381.7 J
+  earlier set: counts 267/182/151  learned 68.00%  random mean 59.79% (2.5-97.5%: 57.17-62.50%, max 64.83%)  p=0.0002  | energy learned 416.2 J vs random mean 423.5 J
